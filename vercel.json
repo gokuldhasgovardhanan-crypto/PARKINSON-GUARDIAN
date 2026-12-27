@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","framework":"fastapi","functions":{"app.py":{"includeFiles":"{frontend/dist/**,ml/model_numpy.npz,ml/metrics.json}","excludeFiles":"{tests/**,ml/model.pt,frontend/public/**,frontend/node_modules/**}"}}}

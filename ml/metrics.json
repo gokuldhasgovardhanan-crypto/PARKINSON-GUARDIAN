@@ -1,0 +1,110 @@
+{
+  "name": "PG synthetic IMU CNN",
+  "version": "synthetic-cnn-1.0",
+  "data": "Synthetic generator groups only; no clinical validity",
+  "train_windows": 2880,
+  "validation_windows": 512,
+  "test_windows": 640,
+  "group_split": {
+    "train": 36,
+    "validation": 8,
+    "test": 10
+  },
+  "classes": [
+    "routine_motion",
+    "oscillatory_pattern",
+    "low_motion",
+    "impact_pattern"
+  ],
+  "test_accuracy": 1.0,
+  "confusion_matrix": [
+    [
+      160,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      160,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      160,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      160
+    ]
+  ],
+  "hist": [
+    {
+      "epoch": 1,
+      "loss": 0.80119,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 2,
+      "loss": 0.00417,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 3,
+      "loss": 0.00044,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 4,
+      "loss": 0.00031,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 5,
+      "loss": 0.00024,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 6,
+      "loss": 0.00019,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 7,
+      "loss": 0.00015,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 8,
+      "loss": 0.00012,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 9,
+      "loss": 0.0001,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 10,
+      "loss": 9e-05,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 11,
+      "loss": 7e-05,
+      "validation_accuracy": 1.0
+    },
+    {
+      "epoch": 12,
+      "loss": 6e-05,
+      "validation_accuracy": 1.0
+    }
+  ],
+  "sample_rate_hz": 50,
+  "window_samples": 128
+}
