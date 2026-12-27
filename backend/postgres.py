@@ -36,14 +36,15 @@ class Adapter:
 def connect():
     import psycopg
     d=psycopg.connect(connection_url(),sslmode='require',connect_timeout=8,prepare_threshold=None,row_factory=row_factory)
-    d.execute('SET search_path TO pg_guardian_private')
+    d.execute('SET LOCAL search_path TO guardian_private')
     return d
 def lock_schema(d):
     d.execute("SELECT pg_advisory_xact_lock(784106117)")
-    d.execute("CREATE SCHEMA IF NOT EXISTS pg_guardian_private")
-    d.execute("REVOKE ALL ON SCHEMA pg_guardian_private FROM PUBLIC")
-    d.execute("REVOKE ALL ON SCHEMA pg_guardian_private FROM anon, authenticated")
-    d.execute("SET search_path TO pg_guardian_private")
+    if not d.execute("SELECT 1 FROM pg_namespace WHERE nspname = 'guardian_private'").fetchone():
+        raise RuntimeError("Private guardian_private schema must be provisioned before hosted startup")
+    d.execute("REVOKE ALL ON SCHEMA guardian_private FROM PUBLIC")
+    d.execute("REVOKE ALL ON SCHEMA guardian_private FROM anon, authenticated")
+    d.execute("SET LOCAL search_path TO guardian_private")
 def protect_tables(d):
-    d.execute("REVOKE ALL ON ALL TABLES IN SCHEMA pg_guardian_private FROM PUBLIC, anon, authenticated")
-    d.execute("REVOKE ALL ON ALL SEQUENCES IN SCHEMA pg_guardian_private FROM PUBLIC, anon, authenticated")
+    d.execute("REVOKE ALL ON ALL TABLES IN SCHEMA guardian_private FROM PUBLIC, anon, authenticated")
+    d.execute("REVOKE ALL ON ALL SEQUENCES IN SCHEMA guardian_private FROM PUBLIC, anon, authenticated")
